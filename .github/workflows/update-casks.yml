@@ -1,0 +1,33 @@
+name: Update casks
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - run: ./update-casks.sh
+
+      - name: Push the changes
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: update casks to the latest releases"
+          git push
+
+      # GitHub turns off schedules after 60 days without commits; enabling it again restarts the count.
+      - name: Keep the schedule on
+        run: gh workflow enable update-casks.yml
