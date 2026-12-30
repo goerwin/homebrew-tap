@@ -1,6 +1,6 @@
 cask "flyder" do
-  version "0.3.2"
-  sha256 "df07c20d773cce8d842fcf68d67641e612cc65e583409e8c475e13b30660efa0"
+  version "0.3.3"
+  sha256 "850da6b4ef58293ee12a77ebb773fb1c8f9a1df402f9cfcb157b6b7e94f87c13"
 
   url "https://github.com/goerwin/flyder/releases/download/v#{version}/Flyder-#{version}.dmg"
   name "Flyder"
